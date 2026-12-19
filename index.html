@@ -37,8 +37,19 @@
       gap: 12px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 26px;
+      margin-bottom: 20px;
     }
+
+    .sub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .sub-bar.is-hidden { display: none; }
+    .sub-label { font-size: 13px; color: var(--muted); font-weight: 500; }
 
     .title-group { display: flex; align-items: baseline; gap: 12px; }
     .brand { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
@@ -144,8 +155,67 @@
       </div>
     </header>
 
-    <!-- VERSION 3 : CRUNCHYROLL (3 MODÈLES) -->
-    <main class="posters" id="view-v3">
+    <div class="sub-bar" id="v3-subbar">
+      <span class="sub-label">Crunchyroll · Modèles</span>
+      <div class="fmt-tabs" role="tablist" aria-label="Sous-versions Crunchyroll">
+        <button type="button" class="fmt-btn sub-btn" data-sub="sub1" onclick="selectSubV3('sub1')">Sous-version 1</button>
+        <button type="button" class="fmt-btn sub-btn is-active" data-sub="sub2" onclick="selectSubV3('sub2')">Sous-version 2</button>
+      </div>
+    </div>
+
+    <!-- VERSION 3 · SOUS-VERSION 2 : CRUNCHYROLL (3 NOUVEAUX MODÈLES) -->
+    <main class="posters" id="view-v3-sub2">
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">01 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v3b_mecha')">Partager</button>
+            <a class="btn-dl" id="dl-v3b_mecha" href="ti-piyay-crunch-sub2-mecha-4x5.png?v=7" download="ti-piyay-crunch-sub2-mecha-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v3b_mecha')">
+          <img id="img-v3b_mecha" src="ti-piyay-crunch-sub2-mecha-4x5.png?v=7" alt="Ti Piyay Crunchyroll Modèle 1" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">02 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v3b_kyoto')">Partager</button>
+            <a class="btn-dl" id="dl-v3b_kyoto" href="ti-piyay-crunch-sub2-kyoto-4x5.png?v=7" download="ti-piyay-crunch-sub2-kyoto-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v3b_kyoto')">
+          <img id="img-v3b_kyoto" src="ti-piyay-crunch-sub2-kyoto-4x5.png?v=7" alt="Ti Piyay Crunchyroll Modèle 2" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">03 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v3b_duel')">Partager</button>
+            <a class="btn-dl" id="dl-v3b_duel" href="ti-piyay-crunch-sub2-duel-4x5.png?v=7" download="ti-piyay-crunch-sub2-duel-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v3b_duel')">
+          <img id="img-v3b_duel" src="ti-piyay-crunch-sub2-duel-4x5.png?v=7" alt="Ti Piyay Crunchyroll Modèle 3" />
+        </div>
+      </section>
+    </main>
+
+    <!-- VERSION 3 · SOUS-VERSION 1 : CRUNCHYROLL (3 MODÈLES) -->
+    <main class="posters is-hidden" id="view-v3-sub1">
       <section class="poster-item">
         <div class="poster-meta">
           <span class="poster-idx">01 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
@@ -309,6 +379,9 @@
 
   <script>
     const FILES = {
+      v3b_mecha: { "4x5": "ti-piyay-crunch-sub2-mecha-4x5.png", "9x16": "ti-piyay-crunch-sub2-mecha-9x16.png", v: 7 },
+      v3b_kyoto: { "4x5": "ti-piyay-crunch-sub2-kyoto-4x5.png", "9x16": "ti-piyay-crunch-sub2-kyoto-9x16.png", v: 7 },
+      v3b_duel: { "4x5": "ti-piyay-crunch-sub2-duel-4x5.png", "9x16": "ti-piyay-crunch-sub2-duel-9x16.png", v: 7 },
       v3_optik: { "4x5": "ti-piyay-crunch-v3-optik-4x5.png", "9x16": "ti-piyay-crunch-v3-optik-9x16.png", v: 6 },
       v3_eclipse: { "4x5": "ti-piyay-crunch-v3-eclipse-4x5.png", "9x16": "ti-piyay-crunch-v3-eclipse-9x16.png", v: 6 },
       v3_kinetic: { "4x5": "ti-piyay-crunch-v3-kinetic-4x5.png", "9x16": "ti-piyay-crunch-v3-kinetic-9x16.png", v: 6 },
@@ -326,15 +399,30 @@
     };
     let currentFmt = "4x5";
     let currentVer = "v3";
+    let currentSubV3 = "sub2";
+
+    function updateViews() {
+      document.getElementById("view-v1").classList.toggle("is-hidden", currentVer !== "v1");
+      document.getElementById("view-v2").classList.toggle("is-hidden", currentVer !== "v2");
+      document.getElementById("v3-subbar").classList.toggle("is-hidden", currentVer !== "v3");
+      document.getElementById("view-v3-sub1").classList.toggle("is-hidden", !(currentVer === "v3" && currentSubV3 === "sub1"));
+      document.getElementById("view-v3-sub2").classList.toggle("is-hidden", !(currentVer === "v3" && currentSubV3 === "sub2"));
+    }
 
     function selectVersion(ver) {
       currentVer = ver;
-      for (const v of ["v1", "v2", "v3"]) {
-        document.getElementById(`view-${v}`).classList.toggle("is-hidden", ver !== v);
-      }
+      updateViews();
       document.getElementById("sub-title").textContent = SUBTITLES[ver];
       document.querySelectorAll(".ver-btn").forEach((b) => {
         b.classList.toggle("is-active", b.dataset.ver === ver);
+      });
+    }
+
+    function selectSubV3(sub) {
+      currentSubV3 = sub;
+      updateViews();
+      document.querySelectorAll(".sub-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.sub === sub);
       });
     }
 
