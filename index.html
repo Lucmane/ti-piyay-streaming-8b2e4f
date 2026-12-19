@@ -135,14 +135,14 @@
           <span class="poster-idx">01 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('netflix')">Partager</button>
-            <a class="btn-dl" id="dl-netflix" href="ti-piyay-netflix-4x5.png?v=1" download="ti-piyay-netflix-4x5.png">
+            <a class="btn-dl" id="dl-netflix" href="ti-piyay-netflix-4x5.png?v=2" download="ti-piyay-netflix-4x5.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Télécharger PNG
             </a>
           </div>
         </div>
         <div class="poster-frame" onclick="openLightbox('img-netflix')">
-          <img id="img-netflix" src="ti-piyay-netflix-4x5.png?v=1" alt="Ti Piyay Netflix" />
+          <img id="img-netflix" src="ti-piyay-netflix-4x5.png?v=2" alt="Ti Piyay Netflix" />
         </div>
       </section>
 
@@ -151,14 +151,14 @@
           <span class="poster-idx">02 · PRIME VIDEO (450 HTG / 1 MWA · 1 100 HTG / 3 MWA · 2 000 HTG / 6 MWA)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('prime')">Partager</button>
-            <a class="btn-dl" id="dl-prime" href="ti-piyay-prime-video-4x5.png?v=1" download="ti-piyay-prime-video-4x5.png">
+            <a class="btn-dl" id="dl-prime" href="ti-piyay-prime-video-4x5.png?v=2" download="ti-piyay-prime-video-4x5.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Télécharger PNG
             </a>
           </div>
         </div>
         <div class="poster-frame" onclick="openLightbox('img-prime')">
-          <img id="img-prime" src="ti-piyay-prime-video-4x5.png?v=1" alt="Ti Piyay Prime Video" />
+          <img id="img-prime" src="ti-piyay-prime-video-4x5.png?v=2" alt="Ti Piyay Prime Video" />
         </div>
       </section>
 
@@ -167,14 +167,14 @@
           <span class="poster-idx">03 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('crunchyroll')">Partager</button>
-            <a class="btn-dl" id="dl-crunchyroll" href="ti-piyay-crunchyroll-4x5.png?v=1" download="ti-piyay-crunchyroll-4x5.png">
+            <a class="btn-dl" id="dl-crunchyroll" href="ti-piyay-crunchyroll-4x5.png?v=2" download="ti-piyay-crunchyroll-4x5.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Télécharger PNG
             </a>
           </div>
         </div>
         <div class="poster-frame" onclick="openLightbox('img-crunchyroll')">
-          <img id="img-crunchyroll" src="ti-piyay-crunchyroll-4x5.png?v=1" alt="Ti Piyay Crunchyroll" />
+          <img id="img-crunchyroll" src="ti-piyay-crunchyroll-4x5.png?v=2" alt="Ti Piyay Crunchyroll" />
         </div>
       </section>
     </main>
@@ -201,9 +201,9 @@
       currentFmt = fmt;
       for (const [key, map] of Object.entries(FILES)) {
         const file = map[fmt];
-        document.getElementById(`img-${key}`).src = `${file}?v=1`;
+        document.getElementById(`img-${key}`).src = `${file}?v=2`;
         const dl = document.getElementById(`dl-${key}`);
-        dl.href = `${file}?v=1`;
+        dl.href = `${file}?v=2`;
         dl.download = file;
       }
       document.querySelectorAll(".fmt-btn").forEach((b) => {
@@ -218,7 +218,7 @@
     async function shareCurrent(key) {
       const filename = FILES[key][currentFmt];
       try {
-        const res = await fetch(`${filename}?v=1`);
+        const res = await fetch(`${filename}?v=2`);
         const blob = await res.blob();
         const file = new File([blob], filename, { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
