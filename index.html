@@ -129,12 +129,13 @@
     <header class="bar">
       <div class="title-group">
         <span class="brand">Ti Piyay</span>
-        <span class="sub" id="sub-title">Prime Video</span>
+        <span class="sub" id="sub-title">Crunchyroll</span>
       </div>
       <div class="controls">
         <div class="fmt-tabs" role="tablist" aria-label="Versions">
           <button type="button" class="fmt-btn ver-btn" data-ver="v1" onclick="selectVersion('v1')">Version 1</button>
-          <button type="button" class="fmt-btn ver-btn is-active" data-ver="v2" onclick="selectVersion('v2')">Version 2</button>
+          <button type="button" class="fmt-btn ver-btn" data-ver="v2" onclick="selectVersion('v2')">Version 2</button>
+          <button type="button" class="fmt-btn ver-btn is-active" data-ver="v3" onclick="selectVersion('v3')">Version 3</button>
         </div>
         <div class="fmt-tabs" role="tablist" aria-label="Formats">
           <button type="button" class="fmt-btn fmt-choice is-active" data-fmt="4x5" onclick="selectFormat('4x5')">Format 4:5</button>
@@ -143,8 +144,59 @@
       </div>
     </header>
 
+    <!-- VERSION 3 : CRUNCHYROLL (3 MODÈLES) -->
+    <main class="posters" id="view-v3">
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">01 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v3_optik')">Partager</button>
+            <a class="btn-dl" id="dl-v3_optik" href="ti-piyay-crunch-v3-optik-4x5.png?v=5" download="ti-piyay-crunch-v3-optik-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v3_optik')">
+          <img id="img-v3_optik" src="ti-piyay-crunch-v3-optik-4x5.png?v=5" alt="Ti Piyay Crunchyroll 01" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">02 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v3_eclipse')">Partager</button>
+            <a class="btn-dl" id="dl-v3_eclipse" href="ti-piyay-crunch-v3-eclipse-4x5.png?v=5" download="ti-piyay-crunch-v3-eclipse-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v3_eclipse')">
+          <img id="img-v3_eclipse" src="ti-piyay-crunch-v3-eclipse-4x5.png?v=5" alt="Ti Piyay Crunchyroll 02" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">03 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v3_kinetic')">Partager</button>
+            <a class="btn-dl" id="dl-v3_kinetic" href="ti-piyay-crunch-v3-kinetic-4x5.png?v=5" download="ti-piyay-crunch-v3-kinetic-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v3_kinetic')">
+          <img id="img-v3_kinetic" src="ti-piyay-crunch-v3-kinetic-4x5.png?v=5" alt="Ti Piyay Crunchyroll 03" />
+        </div>
+      </section>
+    </main>
+
     <!-- VERSION 2 : PRIME VIDEO (3 MODÈLES) -->
-    <main class="posters" id="view-v2">
+    <main class="posters is-hidden" id="view-v2">
       <section class="poster-item">
         <div class="poster-meta">
           <span class="poster-idx">01 · PRIME VIDEO (450 HTG / 1 MWA · 1 100 HTG / 3 MWA · 2 000 HTG / 6 MWA)</span>
@@ -257,6 +309,9 @@
 
   <script>
     const FILES = {
+      v3_optik: { "4x5": "ti-piyay-crunch-v3-optik-4x5.png", "9x16": "ti-piyay-crunch-v3-optik-9x16.png", v: 5 },
+      v3_eclipse: { "4x5": "ti-piyay-crunch-v3-eclipse-4x5.png", "9x16": "ti-piyay-crunch-v3-eclipse-9x16.png", v: 5 },
+      v3_kinetic: { "4x5": "ti-piyay-crunch-v3-kinetic-4x5.png", "9x16": "ti-piyay-crunch-v3-kinetic-9x16.png", v: 5 },
       v2_optik: { "4x5": "ti-piyay-prime-v2-optik-4x5.png", "9x16": "ti-piyay-prime-v2-optik-9x16.png", v: 4 },
       v2_nocturne: { "4x5": "ti-piyay-prime-v2-nocturne-4x5.png", "9x16": "ti-piyay-prime-v2-nocturne-9x16.png", v: 4 },
       v2_kinetic: { "4x5": "ti-piyay-prime-v2-kinetic-4x5.png", "9x16": "ti-piyay-prime-v2-kinetic-9x16.png", v: 4 },
@@ -264,14 +319,20 @@
       prime: { "4x5": "ti-piyay-prime-video-4x5.png", "9x16": "ti-piyay-prime-video-9x16.png", v: 2 },
       crunchyroll: { "4x5": "ti-piyay-crunchyroll-4x5.png", "9x16": "ti-piyay-crunchyroll-9x16.png", v: 2 }
     };
+    const SUBTITLES = {
+      v1: "Streaming · Netflix · Prime Video · Crunchyroll",
+      v2: "Prime Video",
+      v3: "Crunchyroll"
+    };
     let currentFmt = "4x5";
-    let currentVer = "v2";
+    let currentVer = "v3";
 
     function selectVersion(ver) {
       currentVer = ver;
-      document.getElementById("view-v1").classList.toggle("is-hidden", ver !== "v1");
-      document.getElementById("view-v2").classList.toggle("is-hidden", ver !== "v2");
-      document.getElementById("sub-title").textContent = ver === "v2" ? "Prime Video" : "Streaming · Netflix · Prime Video · Crunchyroll";
+      for (const v of ["v1", "v2", "v3"]) {
+        document.getElementById(`view-${v}`).classList.toggle("is-hidden", ver !== v);
+      }
+      document.getElementById("sub-title").textContent = SUBTITLES[ver];
       document.querySelectorAll(".ver-btn").forEach((b) => {
         b.classList.toggle("is-active", b.dataset.ver === ver);
       });
@@ -303,9 +364,9 @@
         const blob = await res.blob();
         const file = new File([blob], filename, { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: "Ti Piyay — Prime Video" });
+          await navigator.share({ files: [file], title: "Ti Piyay — Streaming" });
         } else {
-          await navigator.share({ title: "Ti Piyay — Prime Video", url: window.location.href });
+          await navigator.share({ title: "Ti Piyay — Streaming", url: window.location.href });
         }
       } catch (e) {}
     }
