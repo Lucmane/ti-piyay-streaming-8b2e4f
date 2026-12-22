@@ -159,12 +159,64 @@
       <span class="sub-label">Crunchyroll · Modèles</span>
       <div class="fmt-tabs" role="tablist" aria-label="Sous-versions Crunchyroll">
         <button type="button" class="fmt-btn sub-btn" data-sub="sub1" onclick="selectSubV3('sub1')">Sous-version 1</button>
-        <button type="button" class="fmt-btn sub-btn is-active" data-sub="sub2" onclick="selectSubV3('sub2')">Sous-version 2</button>
+        <button type="button" class="fmt-btn sub-btn" data-sub="sub2" onclick="selectSubV3('sub2')">Sous-version 2</button>
+        <button type="button" class="fmt-btn sub-btn is-active" data-sub="sub3" onclick="selectSubV3('sub3')">Sous-version 3</button>
       </div>
     </div>
 
+    <!-- VERSION 3 · SOUS-VERSION 3 : CRUNCHYROLL (3 MODÈLES PERSONNAGES) -->
+    <main class="posters" id="view-v3-sub3">
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">01 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v3c_shonen')">Partager</button>
+            <a class="btn-dl" id="dl-v3c_shonen" href="ti-piyay-crunch-sub3-shonen-4x5.png?v=8" download="ti-piyay-crunch-sub3-shonen-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v3c_shonen')">
+          <img id="img-v3c_shonen" src="ti-piyay-crunch-sub3-shonen-4x5.png?v=8" alt="Ti Piyay Crunchyroll Modèle 1" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">02 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v3c_kyoto')">Partager</button>
+            <a class="btn-dl" id="dl-v3c_kyoto" href="ti-piyay-crunch-sub3-kyoto-4x5.png?v=8" download="ti-piyay-crunch-sub3-kyoto-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v3c_kyoto')">
+          <img id="img-v3c_kyoto" src="ti-piyay-crunch-sub3-kyoto-4x5.png?v=8" alt="Ti Piyay Crunchyroll Modèle 2" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">03 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v3c_neopop')">Partager</button>
+            <a class="btn-dl" id="dl-v3c_neopop" href="ti-piyay-crunch-sub3-neopop-4x5.png?v=8" download="ti-piyay-crunch-sub3-neopop-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v3c_neopop')">
+          <img id="img-v3c_neopop" src="ti-piyay-crunch-sub3-neopop-4x5.png?v=8" alt="Ti Piyay Crunchyroll Modèle 3" />
+        </div>
+      </section>
+    </main>
+
     <!-- VERSION 3 · SOUS-VERSION 2 : CRUNCHYROLL (3 NOUVEAUX MODÈLES) -->
-    <main class="posters" id="view-v3-sub2">
+    <main class="posters is-hidden" id="view-v3-sub2">
       <section class="poster-item">
         <div class="poster-meta">
           <span class="poster-idx">01 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
@@ -379,6 +431,9 @@
 
   <script>
     const FILES = {
+      v3c_shonen: { "4x5": "ti-piyay-crunch-sub3-shonen-4x5.png", "9x16": "ti-piyay-crunch-sub3-shonen-9x16.png", v: 8 },
+      v3c_kyoto: { "4x5": "ti-piyay-crunch-sub3-kyoto-4x5.png", "9x16": "ti-piyay-crunch-sub3-kyoto-9x16.png", v: 8 },
+      v3c_neopop: { "4x5": "ti-piyay-crunch-sub3-neopop-4x5.png", "9x16": "ti-piyay-crunch-sub3-neopop-9x16.png", v: 8 },
       v3b_mecha: { "4x5": "ti-piyay-crunch-sub2-mecha-4x5.png", "9x16": "ti-piyay-crunch-sub2-mecha-9x16.png", v: 7 },
       v3b_kyoto: { "4x5": "ti-piyay-crunch-sub2-kyoto-4x5.png", "9x16": "ti-piyay-crunch-sub2-kyoto-9x16.png", v: 7 },
       v3b_duel: { "4x5": "ti-piyay-crunch-sub2-duel-4x5.png", "9x16": "ti-piyay-crunch-sub2-duel-9x16.png", v: 7 },
@@ -399,7 +454,7 @@
     };
     let currentFmt = "4x5";
     let currentVer = "v3";
-    let currentSubV3 = "sub2";
+    let currentSubV3 = "sub3";
 
     function updateViews() {
       document.getElementById("view-v1").classList.toggle("is-hidden", currentVer !== "v1");
@@ -407,6 +462,7 @@
       document.getElementById("v3-subbar").classList.toggle("is-hidden", currentVer !== "v3");
       document.getElementById("view-v3-sub1").classList.toggle("is-hidden", !(currentVer === "v3" && currentSubV3 === "sub1"));
       document.getElementById("view-v3-sub2").classList.toggle("is-hidden", !(currentVer === "v3" && currentSubV3 === "sub2"));
+      document.getElementById("view-v3-sub3").classList.toggle("is-hidden", !(currentVer === "v3" && currentSubV3 === "sub3"));
     }
 
     function selectVersion(ver) {
