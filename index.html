@@ -156,6 +156,14 @@
       </div>
     </header>
 
+    <div class="sub-bar" id="v4-subbar">
+      <span class="sub-label">Netflix · Modèles</span>
+      <div class="fmt-tabs" role="tablist" aria-label="Sous-versions Netflix">
+        <button type="button" class="fmt-btn sub-btn" data-sub="sub1" onclick="selectSubV4('sub1')">Sous-version 1</button>
+        <button type="button" class="fmt-btn sub-btn is-active" data-sub="sub2" onclick="selectSubV4('sub2')">Sous-version 2</button>
+      </div>
+    </div>
+
     <div class="sub-bar is-hidden" id="v3-subbar">
       <span class="sub-label">Crunchyroll · Modèles</span>
       <div class="fmt-tabs" role="tablist" aria-label="Sous-versions Crunchyroll">
@@ -165,8 +173,59 @@
       </div>
     </div>
 
-    <!-- VERSION 4 : NETFLIX (3 MODÈLES CINÉMA) -->
-    <main class="posters" id="view-v4">
+    <!-- VERSION 4 · SOUS-VERSION 2 : NETFLIX (3 NOUVEAUX MODÈLES) -->
+    <main class="posters" id="view-v4-sub2">
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">01 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_vipcard')">Partager</button>
+            <a class="btn-dl" id="dl-v4b_vipcard" href="ti-piyay-netflix-v4b-vipcard-4x5.png?v=12" download="ti-piyay-netflix-v4b-vipcard-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v4b_vipcard')">
+          <img id="img-v4b_vipcard" src="ti-piyay-netflix-v4b-vipcard-4x5.png?v=12" alt="Ti Piyay Netflix Sub2 01" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">02 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_split104')">Partager</button>
+            <a class="btn-dl" id="dl-v4b_split104" href="ti-piyay-netflix-v4b-split104-4x5.png?v=12" download="ti-piyay-netflix-v4b-split104-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v4b_split104')">
+          <img id="img-v4b_split104" src="ti-piyay-netflix-v4b-split104-4x5.png?v=12" alt="Ti Piyay Netflix Sub2 02" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">03 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_panavision')">Partager</button>
+            <a class="btn-dl" id="dl-v4b_panavision" href="ti-piyay-netflix-v4b-panavision-4x5.png?v=12" download="ti-piyay-netflix-v4b-panavision-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v4b_panavision')">
+          <img id="img-v4b_panavision" src="ti-piyay-netflix-v4b-panavision-4x5.png?v=12" alt="Ti Piyay Netflix Sub2 03" />
+        </div>
+      </section>
+    </main>
+
+    <!-- VERSION 4 · SOUS-VERSION 1 : NETFLIX (3 MODÈLES CINÉMA) -->
+    <main class="posters is-hidden" id="view-v4-sub1">
       <section class="poster-item">
         <div class="poster-meta">
           <span class="poster-idx">01 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
@@ -483,6 +542,9 @@
 
   <script>
     const FILES = {
+      v4b_vipcard: { "4x5": "ti-piyay-netflix-v4b-vipcard-4x5.png", "9x16": "ti-piyay-netflix-v4b-vipcard-9x16.png", v: 12 },
+      v4b_split104: { "4x5": "ti-piyay-netflix-v4b-split104-4x5.png", "9x16": "ti-piyay-netflix-v4b-split104-9x16.png", v: 12 },
+      v4b_panavision: { "4x5": "ti-piyay-netflix-v4b-panavision-4x5.png", "9x16": "ti-piyay-netflix-v4b-panavision-9x16.png", v: 12 },
       v4_premiere: { "4x5": "ti-piyay-netflix-v4-premiere-4x5.png", "9x16": "ti-piyay-netflix-v4-premiere-9x16.png", v: 11 },
       v4_criterion: { "4x5": "ti-piyay-netflix-v4-criterion-4x5.png", "9x16": "ti-piyay-netflix-v4-criterion-9x16.png", v: 10 },
       v4_mondo: { "4x5": "ti-piyay-netflix-v4-mondo-4x5.png", "9x16": "ti-piyay-netflix-v4-mondo-9x16.png", v: 9 },
@@ -511,11 +573,14 @@
     let currentFmt = "4x5";
     let currentVer = "v4";
     let currentSubV3 = "sub3";
+    let currentSubV4 = "sub2";
 
     function updateViews() {
       document.getElementById("view-v1").classList.toggle("is-hidden", currentVer !== "v1");
       document.getElementById("view-v2").classList.toggle("is-hidden", currentVer !== "v2");
-      document.getElementById("view-v4").classList.toggle("is-hidden", currentVer !== "v4");
+      document.getElementById("v4-subbar").classList.toggle("is-hidden", currentVer !== "v4");
+      document.getElementById("view-v4-sub1").classList.toggle("is-hidden", !(currentVer === "v4" && currentSubV4 === "sub1"));
+      document.getElementById("view-v4-sub2").classList.toggle("is-hidden", !(currentVer === "v4" && currentSubV4 === "sub2"));
       document.getElementById("v3-subbar").classList.toggle("is-hidden", currentVer !== "v3");
       document.getElementById("view-v3-sub1").classList.toggle("is-hidden", !(currentVer === "v3" && currentSubV3 === "sub1"));
       document.getElementById("view-v3-sub2").classList.toggle("is-hidden", !(currentVer === "v3" && currentSubV3 === "sub2"));
@@ -531,10 +596,18 @@
       });
     }
 
+    function selectSubV4(sub) {
+      currentSubV4 = sub;
+      updateViews();
+      document.querySelectorAll("#v4-subbar .sub-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.sub === sub);
+      });
+    }
+
     function selectSubV3(sub) {
       currentSubV3 = sub;
       updateViews();
-      document.querySelectorAll(".sub-btn").forEach((b) => {
+      document.querySelectorAll("#v3-subbar .sub-btn").forEach((b) => {
         b.classList.toggle("is-active", b.dataset.sub === sub);
       });
     }
