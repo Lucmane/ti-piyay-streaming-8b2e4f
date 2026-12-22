@@ -140,13 +140,14 @@
     <header class="bar">
       <div class="title-group">
         <span class="brand">Ti Piyay</span>
-        <span class="sub" id="sub-title">Crunchyroll</span>
+        <span class="sub" id="sub-title">Netflix</span>
       </div>
       <div class="controls">
         <div class="fmt-tabs" role="tablist" aria-label="Versions">
           <button type="button" class="fmt-btn ver-btn" data-ver="v1" onclick="selectVersion('v1')">Version 1</button>
           <button type="button" class="fmt-btn ver-btn" data-ver="v2" onclick="selectVersion('v2')">Version 2</button>
-          <button type="button" class="fmt-btn ver-btn is-active" data-ver="v3" onclick="selectVersion('v3')">Version 3</button>
+          <button type="button" class="fmt-btn ver-btn" data-ver="v3" onclick="selectVersion('v3')">Version 3</button>
+          <button type="button" class="fmt-btn ver-btn is-active" data-ver="v4" onclick="selectVersion('v4')">Version 4</button>
         </div>
         <div class="fmt-tabs" role="tablist" aria-label="Formats">
           <button type="button" class="fmt-btn fmt-choice is-active" data-fmt="4x5" onclick="selectFormat('4x5')">Format 4:5</button>
@@ -155,7 +156,7 @@
       </div>
     </header>
 
-    <div class="sub-bar" id="v3-subbar">
+    <div class="sub-bar is-hidden" id="v3-subbar">
       <span class="sub-label">Crunchyroll · Modèles</span>
       <div class="fmt-tabs" role="tablist" aria-label="Sous-versions Crunchyroll">
         <button type="button" class="fmt-btn sub-btn" data-sub="sub1" onclick="selectSubV3('sub1')">Sous-version 1</button>
@@ -164,8 +165,59 @@
       </div>
     </div>
 
+    <!-- VERSION 4 : NETFLIX (3 MODÈLES CINÉMA) -->
+    <main class="posters" id="view-v4">
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">01 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4_premiere')">Partager</button>
+            <a class="btn-dl" id="dl-v4_premiere" href="ti-piyay-netflix-v4-premiere-4x5.png?v=9" download="ti-piyay-netflix-v4-premiere-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v4_premiere')">
+          <img id="img-v4_premiere" src="ti-piyay-netflix-v4-premiere-4x5.png?v=9" alt="Ti Piyay Netflix 01" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">02 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4_criterion')">Partager</button>
+            <a class="btn-dl" id="dl-v4_criterion" href="ti-piyay-netflix-v4-criterion-4x5.png?v=9" download="ti-piyay-netflix-v4-criterion-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v4_criterion')">
+          <img id="img-v4_criterion" src="ti-piyay-netflix-v4-criterion-4x5.png?v=9" alt="Ti Piyay Netflix 02" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">03 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4_mondo')">Partager</button>
+            <a class="btn-dl" id="dl-v4_mondo" href="ti-piyay-netflix-v4-mondo-4x5.png?v=9" download="ti-piyay-netflix-v4-mondo-4x5.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger PNG
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v4_mondo')">
+          <img id="img-v4_mondo" src="ti-piyay-netflix-v4-mondo-4x5.png?v=9" alt="Ti Piyay Netflix 03" />
+        </div>
+      </section>
+    </main>
+
     <!-- VERSION 3 · SOUS-VERSION 3 : CRUNCHYROLL (3 MODÈLES PERSONNAGES) -->
-    <main class="posters" id="view-v3-sub3">
+    <main class="posters is-hidden" id="view-v3-sub3">
       <section class="poster-item">
         <div class="poster-meta">
           <span class="poster-idx">01 · CRUNCHYROLL (600 HTG / 1 MWA · 1 500 HTG / 3 MWA · 2 750 HTG / 6 MWA)</span>
@@ -431,6 +483,9 @@
 
   <script>
     const FILES = {
+      v4_premiere: { "4x5": "ti-piyay-netflix-v4-premiere-4x5.png", "9x16": "ti-piyay-netflix-v4-premiere-9x16.png", v: 9 },
+      v4_criterion: { "4x5": "ti-piyay-netflix-v4-criterion-4x5.png", "9x16": "ti-piyay-netflix-v4-criterion-9x16.png", v: 9 },
+      v4_mondo: { "4x5": "ti-piyay-netflix-v4-mondo-4x5.png", "9x16": "ti-piyay-netflix-v4-mondo-9x16.png", v: 9 },
       v3c_shonen: { "4x5": "ti-piyay-crunch-sub3-shonen-4x5.png", "9x16": "ti-piyay-crunch-sub3-shonen-9x16.png", v: 8 },
       v3c_kyoto: { "4x5": "ti-piyay-crunch-sub3-kyoto-4x5.png", "9x16": "ti-piyay-crunch-sub3-kyoto-9x16.png", v: 8 },
       v3c_neopop: { "4x5": "ti-piyay-crunch-sub3-neopop-4x5.png", "9x16": "ti-piyay-crunch-sub3-neopop-9x16.png", v: 8 },
@@ -450,15 +505,17 @@
     const SUBTITLES = {
       v1: "Streaming · Netflix · Prime Video · Crunchyroll",
       v2: "Prime Video",
-      v3: "Crunchyroll"
+      v3: "Crunchyroll",
+      v4: "Netflix"
     };
     let currentFmt = "4x5";
-    let currentVer = "v3";
+    let currentVer = "v4";
     let currentSubV3 = "sub3";
 
     function updateViews() {
       document.getElementById("view-v1").classList.toggle("is-hidden", currentVer !== "v1");
       document.getElementById("view-v2").classList.toggle("is-hidden", currentVer !== "v2");
+      document.getElementById("view-v4").classList.toggle("is-hidden", currentVer !== "v4");
       document.getElementById("v3-subbar").classList.toggle("is-hidden", currentVer !== "v3");
       document.getElementById("view-v3-sub1").classList.toggle("is-hidden", !(currentVer === "v3" && currentSubV3 === "sub1"));
       document.getElementById("view-v3-sub2").classList.toggle("is-hidden", !(currentVer === "v3" && currentSubV3 === "sub2"));
