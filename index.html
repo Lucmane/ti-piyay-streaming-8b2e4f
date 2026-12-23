@@ -180,14 +180,14 @@
           <span class="poster-idx">01 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_filmstrip')">Partager</button>
-            <a class="btn-dl" id="dl-v4b_filmstrip" href="ti-piyay-netflix-v4b-filmstrip-4x5.png?v=13" download="ti-piyay-netflix-v4b-filmstrip-4x5.png">
+            <a class="btn-dl" id="dl-v4b_filmstrip" href="ti-piyay-netflix-v4b-filmstrip-4x5.png?v=14" download="ti-piyay-netflix-v4b-filmstrip-4x5.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Télécharger PNG
+              PNG HD
             </a>
           </div>
         </div>
         <div class="poster-frame" onclick="openLightbox('img-v4b_filmstrip')">
-          <img id="img-v4b_filmstrip" src="ti-piyay-netflix-v4b-filmstrip-4x5.png?v=13" alt="Ti Piyay Netflix Sub2 01" />
+          <img id="img-v4b_filmstrip" src="ti-piyay-netflix-v4b-filmstrip-4x5.jpg?v=14" alt="Ti Piyay Netflix Sub2 01" />
         </div>
       </section>
 
@@ -196,14 +196,14 @@
           <span class="poster-idx">02 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_popzine')">Partager</button>
-            <a class="btn-dl" id="dl-v4b_popzine" href="ti-piyay-netflix-v4b-popzine-4x5.png?v=13" download="ti-piyay-netflix-v4b-popzine-4x5.png">
+            <a class="btn-dl" id="dl-v4b_popzine" href="ti-piyay-netflix-v4b-popzine-4x5.png?v=14" download="ti-piyay-netflix-v4b-popzine-4x5.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Télécharger PNG
+              PNG HD
             </a>
           </div>
         </div>
         <div class="poster-frame" onclick="openLightbox('img-v4b_popzine')">
-          <img id="img-v4b_popzine" src="ti-piyay-netflix-v4b-popzine-4x5.png?v=13" alt="Ti Piyay Netflix Sub2 02" />
+          <img id="img-v4b_popzine" src="ti-piyay-netflix-v4b-popzine-4x5.jpg?v=14" alt="Ti Piyay Netflix Sub2 02" />
         </div>
       </section>
 
@@ -212,14 +212,14 @@
           <span class="poster-idx">03 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_silkstage')">Partager</button>
-            <a class="btn-dl" id="dl-v4b_silkstage" href="ti-piyay-netflix-v4b-silkstage-4x5.png?v=13" download="ti-piyay-netflix-v4b-silkstage-4x5.png">
+            <a class="btn-dl" id="dl-v4b_silkstage" href="ti-piyay-netflix-v4b-silkstage-4x5.png?v=14" download="ti-piyay-netflix-v4b-silkstage-4x5.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Télécharger PNG
+              PNG HD
             </a>
           </div>
         </div>
         <div class="poster-frame" onclick="openLightbox('img-v4b_silkstage')">
-          <img id="img-v4b_silkstage" src="ti-piyay-netflix-v4b-silkstage-4x5.png?v=13" alt="Ti Piyay Netflix Sub2 03" />
+          <img id="img-v4b_silkstage" src="ti-piyay-netflix-v4b-silkstage-4x5.jpg?v=14" alt="Ti Piyay Netflix Sub2 03" />
         </div>
       </section>
     </main>
@@ -612,19 +612,53 @@
       });
     }
 
+    function initSocialMedia() {
+      for (const [key, map] of Object.entries(FILES)) {
+        const dl = document.getElementById(`dl-${key}`);
+        if (!dl) continue;
+        const pngFile = map[currentFmt];
+        const jpgFile = pngFile.replace(/\.png$/, ".jpg");
+        const ver = Math.max(map.v || 1, 14);
+        document.getElementById(`img-${key}`).src = `${jpgFile}?v=${ver}`;
+        dl.href = `${pngFile}?v=${ver}`;
+        dl.download = pngFile;
+        const txtNode = [...dl.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+        if (txtNode) txtNode.textContent = " PNG HD";
+
+        if (!document.getElementById(`dljpg-${key}`)) {
+          const jbtn = document.createElement("a");
+          jbtn.className = "btn-dl";
+          jbtn.id = `dljpg-${key}`;
+          jbtn.href = `${jpgFile}?v=${ver}`;
+          jbtn.download = jpgFile;
+          jbtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> JPG`;
+          dl.parentNode.insertBefore(jbtn, dl);
+        }
+      }
+    }
+
     function selectFormat(fmt) {
       currentFmt = fmt;
       for (const [key, map] of Object.entries(FILES)) {
-        const file = map[fmt];
-        document.getElementById(`img-${key}`).src = `${file}?v=${map.v}`;
+        const pngFile = map[fmt];
+        const jpgFile = pngFile.replace(/\.png$/, ".jpg");
+        const ver = Math.max(map.v || 1, 14);
+        document.getElementById(`img-${key}`).src = `${jpgFile}?v=${ver}`;
         const dl = document.getElementById(`dl-${key}`);
-        dl.href = `${file}?v=${map.v}`;
-        dl.download = file;
+        dl.href = `${pngFile}?v=${ver}`;
+        dl.download = pngFile;
+        const dljpg = document.getElementById(`dljpg-${key}`);
+        if (dljpg) {
+          dljpg.href = `${jpgFile}?v=${ver}`;
+          dljpg.download = jpgFile;
+        }
       }
       document.querySelectorAll(".fmt-choice").forEach((b) => {
         b.classList.toggle("is-active", b.dataset.fmt === fmt);
       });
     }
+
+    initSocialMedia();
 
     if (navigator.share) {
       document.querySelectorAll(".btn-share").forEach((b) => b.classList.remove("is-hidden"));
@@ -632,11 +666,12 @@
 
     async function shareCurrent(key) {
       const map = FILES[key];
-      const filename = map[currentFmt];
+      const jpgFile = map[currentFmt].replace(/\.png$/, ".jpg");
+      const ver = Math.max(map.v || 1, 14);
       try {
-        const res = await fetch(`${filename}?v=${map.v}`);
+        const res = await fetch(`${jpgFile}?v=${ver}`);
         const blob = await res.blob();
-        const file = new File([blob], filename, { type: "image/png" });
+        const file = new File([blob], jpgFile, { type: "image/jpeg" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: "Ti Piyay — Streaming" });
         } else {
