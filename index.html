@@ -114,6 +114,49 @@
     .btn-dl:hover, .btn-share:hover { border-color: rgba(17, 17, 17, 0.35); }
     .btn-share.is-hidden { display: none; }
 
+    .btn-batch-open {
+      background: var(--ink); color: #FFFFFF; font-weight: 600;
+      padding: 7px 13px; border-radius: 8px; border: 0; font-family: inherit;
+      font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-batch-open.is-active { background: #E50914; }
+
+    .batch-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 22px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .batch-panel.is-hidden { display: none; }
+    .batch-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .batch-title { font-size: 14px; font-weight: 600; }
+    .batch-quick { display: inline-flex; gap: 10px; }
+    .batch-link {
+      background: none; border: 0; color: var(--muted); font-family: inherit;
+      font-size: 12px; font-weight: 500; cursor: pointer; text-decoration: underline;
+    }
+    .batch-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+    .b-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--bg);
+      font-size: 12.5px; font-weight: 500; cursor: pointer; user-select: none;
+    }
+    .b-chip input { accent-color: #111111; width: 14px; height: 14px; cursor: pointer; }
+    .b-chip.is-checked { background: var(--surface); border-color: var(--ink); font-weight: 600; }
+    .batch-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .bf-group { display: flex; align-items: center; gap: 8px; }
+    .bf-label { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .batch-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .batch-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .btn-zip {
+      appearance: none; border: 0; border-radius: 8px; padding: 9px 16px;
+      background: var(--ink); color: #FFFFFF; font-family: inherit; font-size: 13px;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn-zip:disabled { opacity: 0.45; cursor: not-allowed; }
+
     .poster-frame {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 8px; overflow: hidden; cursor: zoom-in; max-width: 680px;
@@ -153,8 +196,53 @@
           <button type="button" class="fmt-btn fmt-choice is-active" data-fmt="4x5" onclick="selectFormat('4x5')">Format 4:5</button>
           <button type="button" class="fmt-btn fmt-choice" data-fmt="9x16" onclick="selectFormat('9x16')">Statut 9:16</button>
         </div>
+        <button type="button" class="btn-batch-open" id="btn-batch-toggle" onclick="toggleBatch()">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Pack ZIP
+        </button>
       </div>
     </header>
+
+    <section class="batch-panel is-hidden" id="batch-panel" aria-label="Téléchargement groupé filtré">
+      <div class="batch-head">
+        <span class="batch-title">Télécharger en lot (.zip)</span>
+        <div class="batch-quick">
+          <button type="button" class="batch-link" onclick="setAllGroups(true)">Tout cocher</button>
+          <button type="button" class="batch-link" onclick="setAllGroups(false)">Tout décocher</button>
+        </div>
+      </div>
+      <div class="batch-groups" id="batch-groups">
+        <label class="b-chip is-checked"><input type="checkbox" value="v1" checked onchange="syncBatchUI()"> Version 1 · Multi</label>
+        <label class="b-chip is-checked"><input type="checkbox" value="v2" checked onchange="syncBatchUI()"> Version 2 · Prime</label>
+        <label class="b-chip is-checked"><input type="checkbox" value="v3_sub1" checked onchange="syncBatchUI()"> V3 · Sous-v1</label>
+        <label class="b-chip is-checked"><input type="checkbox" value="v3_sub2" checked onchange="syncBatchUI()"> V3 · Sous-v2</label>
+        <label class="b-chip is-checked"><input type="checkbox" value="v3_sub3" checked onchange="syncBatchUI()"> V3 · Sous-v3</label>
+        <label class="b-chip is-checked"><input type="checkbox" value="v4_sub1" checked onchange="syncBatchUI()"> V4 · Sous-v1</label>
+        <label class="b-chip is-checked"><input type="checkbox" value="v4_sub2" checked onchange="syncBatchUI()"> V4 · Sous-v2</label>
+      </div>
+      <div class="batch-filters">
+        <div class="bf-group">
+          <span class="bf-label">Format :</span>
+          <div class="fmt-tabs">
+            <button type="button" class="fmt-btn b-fmt" data-bfmt="4x5" onclick="setBatchFmt('4x5')">4:5</button>
+            <button type="button" class="fmt-btn b-fmt" data-bfmt="9x16" onclick="setBatchFmt('9x16')">9:16</button>
+            <button type="button" class="fmt-btn b-fmt is-active" data-bfmt="both" onclick="setBatchFmt('both')">Les deux</button>
+          </div>
+        </div>
+        <div class="bf-group">
+          <span class="bf-label">Fichiers :</span>
+          <div class="fmt-tabs">
+            <button type="button" class="fmt-btn b-qual is-active" data-bqual="jpg" onclick="setBatchQual('jpg')">JPG (WhatsApp)</button>
+            <button type="button" class="fmt-btn b-qual" data-bqual="png" onclick="setBatchQual('png')">PNG HD</button>
+            <button type="button" class="fmt-btn b-qual" data-bqual="both" onclick="setBatchQual('both')">JPG + PNG</button>
+          </div>
+        </div>
+      </div>
+      <div class="batch-foot">
+        <span class="batch-count" id="batch-count">42 fichiers prêts</span>
+        <button type="button" class="btn-zip" id="btn-zip-go" onclick="downloadFilteredZip()">Télécharger le pack (.zip)</button>
+      </div>
+    </section>
 
     <div class="sub-bar" id="v4-subbar">
       <span class="sub-label">Netflix · Modèles</span>
@@ -179,15 +267,15 @@
         <div class="poster-meta">
           <span class="poster-idx">01 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
           <div class="actions">
-            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_filmstrip')">Partager</button>
-            <a class="btn-dl" id="dl-v4b_filmstrip" href="ti-piyay-netflix-v4b-filmstrip-4x5.png?v=14" download="ti-piyay-netflix-v4b-filmstrip-4x5.png">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_neonrain')">Partager</button>
+            <a class="btn-dl" id="dl-v4b_neonrain" href="ti-piyay-netflix-v4b-neonrain-4x5.png?v=15" download="ti-piyay-netflix-v4b-neonrain-4x5.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               PNG HD
             </a>
           </div>
         </div>
-        <div class="poster-frame" onclick="openLightbox('img-v4b_filmstrip')">
-          <img id="img-v4b_filmstrip" src="ti-piyay-netflix-v4b-filmstrip-4x5.jpg?v=14" alt="Ti Piyay Netflix Sub2 01" />
+        <div class="poster-frame" onclick="openLightbox('img-v4b_neonrain')">
+          <img id="img-v4b_neonrain" src="ti-piyay-netflix-v4b-neonrain-4x5.jpg?v=15" alt="Ti Piyay Netflix Sub2 01" />
         </div>
       </section>
 
@@ -196,14 +284,14 @@
           <span class="poster-idx">02 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_popzine')">Partager</button>
-            <a class="btn-dl" id="dl-v4b_popzine" href="ti-piyay-netflix-v4b-popzine-4x5.png?v=14" download="ti-piyay-netflix-v4b-popzine-4x5.png">
+            <a class="btn-dl" id="dl-v4b_popzine" href="ti-piyay-netflix-v4b-popzine-4x5.png?v=15" download="ti-piyay-netflix-v4b-popzine-4x5.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               PNG HD
             </a>
           </div>
         </div>
         <div class="poster-frame" onclick="openLightbox('img-v4b_popzine')">
-          <img id="img-v4b_popzine" src="ti-piyay-netflix-v4b-popzine-4x5.jpg?v=14" alt="Ti Piyay Netflix Sub2 02" />
+          <img id="img-v4b_popzine" src="ti-piyay-netflix-v4b-popzine-4x5.jpg?v=15" alt="Ti Piyay Netflix Sub2 02" />
         </div>
       </section>
 
@@ -211,15 +299,15 @@
         <div class="poster-meta">
           <span class="poster-idx">03 · NETFLIX (400 HTG / 1 MWA · 1 150 HTG / 3 MWA)</span>
           <div class="actions">
-            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_silkstage')">Partager</button>
-            <a class="btn-dl" id="dl-v4b_silkstage" href="ti-piyay-netflix-v4b-silkstage-4x5.png?v=14" download="ti-piyay-netflix-v4b-silkstage-4x5.png">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v4b_twilight')">Partager</button>
+            <a class="btn-dl" id="dl-v4b_twilight" href="ti-piyay-netflix-v4b-twilight-4x5.png?v=15" download="ti-piyay-netflix-v4b-twilight-4x5.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               PNG HD
             </a>
           </div>
         </div>
-        <div class="poster-frame" onclick="openLightbox('img-v4b_silkstage')">
-          <img id="img-v4b_silkstage" src="ti-piyay-netflix-v4b-silkstage-4x5.jpg?v=14" alt="Ti Piyay Netflix Sub2 03" />
+        <div class="poster-frame" onclick="openLightbox('img-v4b_twilight')">
+          <img id="img-v4b_twilight" src="ti-piyay-netflix-v4b-twilight-4x5.jpg?v=15" alt="Ti Piyay Netflix Sub2 03" />
         </div>
       </section>
     </main>
@@ -542,27 +630,27 @@
 
   <script>
     const FILES = {
-      v4b_filmstrip: { "4x5": "ti-piyay-netflix-v4b-filmstrip-4x5.png", "9x16": "ti-piyay-netflix-v4b-filmstrip-9x16.png", v: 13 },
-      v4b_popzine: { "4x5": "ti-piyay-netflix-v4b-popzine-4x5.png", "9x16": "ti-piyay-netflix-v4b-popzine-9x16.png", v: 13 },
-      v4b_silkstage: { "4x5": "ti-piyay-netflix-v4b-silkstage-4x5.png", "9x16": "ti-piyay-netflix-v4b-silkstage-9x16.png", v: 13 },
-      v4_premiere: { "4x5": "ti-piyay-netflix-v4-premiere-4x5.png", "9x16": "ti-piyay-netflix-v4-premiere-9x16.png", v: 11 },
-      v4_criterion: { "4x5": "ti-piyay-netflix-v4-criterion-4x5.png", "9x16": "ti-piyay-netflix-v4-criterion-9x16.png", v: 10 },
-      v4_mondo: { "4x5": "ti-piyay-netflix-v4-mondo-4x5.png", "9x16": "ti-piyay-netflix-v4-mondo-9x16.png", v: 9 },
-      v3c_shonen: { "4x5": "ti-piyay-crunch-sub3-shonen-4x5.png", "9x16": "ti-piyay-crunch-sub3-shonen-9x16.png", v: 8 },
-      v3c_kyoto: { "4x5": "ti-piyay-crunch-sub3-kyoto-4x5.png", "9x16": "ti-piyay-crunch-sub3-kyoto-9x16.png", v: 8 },
-      v3c_neopop: { "4x5": "ti-piyay-crunch-sub3-neopop-4x5.png", "9x16": "ti-piyay-crunch-sub3-neopop-9x16.png", v: 8 },
-      v3b_mecha: { "4x5": "ti-piyay-crunch-sub2-mecha-4x5.png", "9x16": "ti-piyay-crunch-sub2-mecha-9x16.png", v: 7 },
-      v3b_kyoto: { "4x5": "ti-piyay-crunch-sub2-kyoto-4x5.png", "9x16": "ti-piyay-crunch-sub2-kyoto-9x16.png", v: 7 },
-      v3b_duel: { "4x5": "ti-piyay-crunch-sub2-duel-4x5.png", "9x16": "ti-piyay-crunch-sub2-duel-9x16.png", v: 7 },
-      v3_optik: { "4x5": "ti-piyay-crunch-v3-optik-4x5.png", "9x16": "ti-piyay-crunch-v3-optik-9x16.png", v: 6 },
-      v3_eclipse: { "4x5": "ti-piyay-crunch-v3-eclipse-4x5.png", "9x16": "ti-piyay-crunch-v3-eclipse-9x16.png", v: 6 },
-      v3_kinetic: { "4x5": "ti-piyay-crunch-v3-kinetic-4x5.png", "9x16": "ti-piyay-crunch-v3-kinetic-9x16.png", v: 6 },
-      v2_optik: { "4x5": "ti-piyay-prime-v2-optik-4x5.png", "9x16": "ti-piyay-prime-v2-optik-9x16.png", v: 4 },
-      v2_nocturne: { "4x5": "ti-piyay-prime-v2-nocturne-4x5.png", "9x16": "ti-piyay-prime-v2-nocturne-9x16.png", v: 4 },
-      v2_kinetic: { "4x5": "ti-piyay-prime-v2-kinetic-4x5.png", "9x16": "ti-piyay-prime-v2-kinetic-9x16.png", v: 4 },
-      netflix: { "4x5": "ti-piyay-netflix-4x5.png", "9x16": "ti-piyay-netflix-9x16.png", v: 2 },
-      prime: { "4x5": "ti-piyay-prime-video-4x5.png", "9x16": "ti-piyay-prime-video-9x16.png", v: 2 },
-      crunchyroll: { "4x5": "ti-piyay-crunchyroll-4x5.png", "9x16": "ti-piyay-crunchyroll-9x16.png", v: 2 }
+      v4b_neonrain: { group: "v4_sub2", folder: "V4_Netflix_Sous-v2", "4x5": "ti-piyay-netflix-v4b-neonrain-4x5.png", "9x16": "ti-piyay-netflix-v4b-neonrain-9x16.png", v: 15 },
+      v4b_popzine: { group: "v4_sub2", folder: "V4_Netflix_Sous-v2", "4x5": "ti-piyay-netflix-v4b-popzine-4x5.png", "9x16": "ti-piyay-netflix-v4b-popzine-9x16.png", v: 15 },
+      v4b_twilight: { group: "v4_sub2", folder: "V4_Netflix_Sous-v2", "4x5": "ti-piyay-netflix-v4b-twilight-4x5.png", "9x16": "ti-piyay-netflix-v4b-twilight-9x16.png", v: 15 },
+      v4_premiere: { group: "v4_sub1", folder: "V4_Netflix_Sous-v1", "4x5": "ti-piyay-netflix-v4-premiere-4x5.png", "9x16": "ti-piyay-netflix-v4-premiere-9x16.png", v: 14 },
+      v4_criterion: { group: "v4_sub1", folder: "V4_Netflix_Sous-v1", "4x5": "ti-piyay-netflix-v4-criterion-4x5.png", "9x16": "ti-piyay-netflix-v4-criterion-9x16.png", v: 14 },
+      v4_mondo: { group: "v4_sub1", folder: "V4_Netflix_Sous-v1", "4x5": "ti-piyay-netflix-v4-mondo-4x5.png", "9x16": "ti-piyay-netflix-v4-mondo-9x16.png", v: 14 },
+      v3c_shonen: { group: "v3_sub3", folder: "V3_Crunchyroll_Sous-v3", "4x5": "ti-piyay-crunch-sub3-shonen-4x5.png", "9x16": "ti-piyay-crunch-sub3-shonen-9x16.png", v: 14 },
+      v3c_kyoto: { group: "v3_sub3", folder: "V3_Crunchyroll_Sous-v3", "4x5": "ti-piyay-crunch-sub3-kyoto-4x5.png", "9x16": "ti-piyay-crunch-sub3-kyoto-9x16.png", v: 14 },
+      v3c_neopop: { group: "v3_sub3", folder: "V3_Crunchyroll_Sous-v3", "4x5": "ti-piyay-crunch-sub3-neopop-4x5.png", "9x16": "ti-piyay-crunch-sub3-neopop-9x16.png", v: 14 },
+      v3b_mecha: { group: "v3_sub2", folder: "V3_Crunchyroll_Sous-v2", "4x5": "ti-piyay-crunch-sub2-mecha-4x5.png", "9x16": "ti-piyay-crunch-sub2-mecha-9x16.png", v: 14 },
+      v3b_kyoto: { group: "v3_sub2", folder: "V3_Crunchyroll_Sous-v2", "4x5": "ti-piyay-crunch-sub2-kyoto-4x5.png", "9x16": "ti-piyay-crunch-sub2-kyoto-9x16.png", v: 14 },
+      v3b_duel: { group: "v3_sub2", folder: "V3_Crunchyroll_Sous-v2", "4x5": "ti-piyay-crunch-sub2-duel-4x5.png", "9x16": "ti-piyay-crunch-sub2-duel-9x16.png", v: 14 },
+      v3_optik: { group: "v3_sub1", folder: "V3_Crunchyroll_Sous-v1", "4x5": "ti-piyay-crunch-v3-optik-4x5.png", "9x16": "ti-piyay-crunch-v3-optik-9x16.png", v: 14 },
+      v3_eclipse: { group: "v3_sub1", folder: "V3_Crunchyroll_Sous-v1", "4x5": "ti-piyay-crunch-v3-eclipse-4x5.png", "9x16": "ti-piyay-crunch-v3-eclipse-9x16.png", v: 14 },
+      v3_kinetic: { group: "v3_sub1", folder: "V3_Crunchyroll_Sous-v1", "4x5": "ti-piyay-crunch-v3-kinetic-4x5.png", "9x16": "ti-piyay-crunch-v3-kinetic-9x16.png", v: 14 },
+      v2_optik: { group: "v2", folder: "V2_PrimeVideo", "4x5": "ti-piyay-prime-v2-optik-4x5.png", "9x16": "ti-piyay-prime-v2-optik-9x16.png", v: 14 },
+      v2_nocturne: { group: "v2", folder: "V2_PrimeVideo", "4x5": "ti-piyay-prime-v2-nocturne-4x5.png", "9x16": "ti-piyay-prime-v2-nocturne-9x16.png", v: 14 },
+      v2_kinetic: { group: "v2", folder: "V2_PrimeVideo", "4x5": "ti-piyay-prime-v2-kinetic-4x5.png", "9x16": "ti-piyay-prime-v2-kinetic-9x16.png", v: 14 },
+      netflix: { group: "v1", folder: "V1_Multi", "4x5": "ti-piyay-netflix-4x5.png", "9x16": "ti-piyay-netflix-9x16.png", v: 14 },
+      prime: { group: "v1", folder: "V1_Multi", "4x5": "ti-piyay-prime-video-4x5.png", "9x16": "ti-piyay-prime-video-9x16.png", v: 14 },
+      crunchyroll: { group: "v1", folder: "V1_Multi", "4x5": "ti-piyay-crunchyroll-4x5.png", "9x16": "ti-piyay-crunchyroll-9x16.png", v: 14 }
     };
     const SUBTITLES = {
       v1: "Streaming · Netflix · Prime Video · Crunchyroll",
@@ -692,6 +780,189 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeLightbox();
     });
+
+    /* --- Filtered Batch ZIP Downloader (Zero-Dependency Store ZIP + CRC32) --- */
+    let batchFmt = "both";
+    let batchQual = "jpg";
+
+    function toggleBatch() {
+      const p = document.getElementById("batch-panel");
+      const btn = document.getElementById("btn-batch-toggle");
+      const open = p.classList.toggle("is-hidden");
+      btn.classList.toggle("is-active", !open);
+      syncBatchUI();
+    }
+
+    function setAllGroups(checked) {
+      document.querySelectorAll("#batch-groups input[type=checkbox]").forEach((cb) => {
+        cb.checked = checked;
+      });
+      syncBatchUI();
+    }
+
+    function setBatchFmt(f) {
+      batchFmt = f;
+      document.querySelectorAll(".b-fmt").forEach((b) => b.classList.toggle("is-active", b.dataset.bfmt === f));
+      syncBatchUI();
+    }
+
+    function setBatchQual(q) {
+      batchQual = q;
+      document.querySelectorAll(".b-qual").forEach((b) => b.classList.toggle("is-active", b.dataset.bqual === q));
+      syncBatchUI();
+    }
+
+    function getFilteredBatchList() {
+      const activeGroups = new Set(
+        [...document.querySelectorAll("#batch-groups input:checked")].map((cb) => cb.value)
+      );
+      const fmts = batchFmt === "both" ? ["4x5", "9x16"] : [batchFmt];
+      const quals = batchQual === "both" ? ["jpg", "png"] : [batchQual];
+      const items = [];
+      for (const map of Object.values(FILES)) {
+        if (!activeGroups.has(map.group)) continue;
+        for (const f of fmts) {
+          const pngFile = map[f];
+          const jpgFile = pngFile.replace(/\.png$/, ".jpg");
+          const ver = Math.max(map.v || 1, 15);
+          for (const q of quals) {
+            const name = q === "jpg" ? jpgFile : pngFile;
+            const zipPath = `${map.folder}/${f}/${name}`;
+            items.push({ url: `${name}?v=${ver}`, zipPath });
+          }
+        }
+      }
+      return items;
+    }
+
+    function syncBatchUI() {
+      document.querySelectorAll("#batch-groups .b-chip").forEach((lbl) => {
+        lbl.classList.toggle("is-checked", lbl.querySelector("input").checked);
+      });
+      const list = getFilteredBatchList();
+      document.getElementById("batch-count").textContent = `${list.length} fichier${list.length > 1 ? "s" : ""} sélectionné${list.length > 1 ? "s" : ""}`;
+      document.getElementById("btn-zip-go").disabled = list.length === 0;
+    }
+
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipStore(files) {
+      const enc = new TextEncoder();
+      const parts = [];
+      const central = [];
+      let offset = 0;
+
+      for (const f of files) {
+        const nameBytes = enc.encode(f.zipPath);
+        const crc = crc32(f.data);
+        const sz = f.data.length;
+
+        const lh = new ArrayBuffer(30);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034B50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x5421, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, sz, true);
+        lv.setUint32(22, sz, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+
+        parts.push(new Uint8Array(lh), nameBytes, f.data);
+
+        const cd = new ArrayBuffer(46);
+        const cv = new DataView(cd);
+        cv.setUint32(0, 0x02014B50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5421, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, sz, true);
+        cv.setUint32(24, sz, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+
+        central.push(new Uint8Array(cd), nameBytes);
+        offset += 30 + nameBytes.length + sz;
+      }
+
+      let cdSize = 0;
+      for (const c of central) cdSize += c.length;
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054B50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...parts, ...central, new Uint8Array(eocd)], { type: "application/zip" });
+    }
+
+    async function downloadFilteredZip() {
+      const items = getFilteredBatchList();
+      if (!items.length) return;
+      const btn = document.getElementById("btn-zip-go");
+      const status = document.getElementById("batch-count");
+      btn.disabled = true;
+      const loaded = [];
+      let done = 0;
+      const conc = 4;
+      for (let i = 0; i < items.length; i += conc) {
+        const chunk = items.slice(i, i + conc);
+        const resChunk = await Promise.all(chunk.map(async (it) => {
+          const r = await fetch(it.url);
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const buf = await r.arrayBuffer();
+          done++;
+          status.textContent = `Préparation ${done} / ${items.length}...`;
+          return { zipPath: it.zipPath, data: new Uint8Array(buf) };
+        }));
+        loaded.push(...resChunk);
+      }
+      status.textContent = "Création du ZIP...";
+      const zipBlob = buildZipStore(loaded);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = "ti-piyay-pack-streaming.zip";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(a.href);
+        a.remove();
+        syncBatchUI();
+      }, 1500);
+    }
+
+    syncBatchUI();
   </script>
 </body>
 </html>
