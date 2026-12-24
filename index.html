@@ -629,14 +629,14 @@
           <span class="poster-idx">01 · PLANCHE MOCKUP 4K (DESKTOP + MOBILE)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v5_showcase')">Partager</button>
-            <a class="btn-dl" href="mockup-page-aide-showcase.png?v=19" download="mockup-page-aide-showcase.png">
+            <a class="btn-dl" href="mockup-page-aide-showcase.png?v=20" download="mockup-page-aide-showcase.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               PNG HD
             </a>
           </div>
         </div>
         <div class="poster-frame" onclick="openLightbox('img-v5_showcase')">
-          <img id="img-v5_showcase" src="mockup-page-aide-showcase.png?v=19" alt="Planche Mockup 4K Page d'aide" />
+          <img id="img-v5_showcase" src="mockup-page-aide-showcase.png?v=20" alt="Planche Mockup 4K Page d'aide" />
         </div>
       </section>
 
@@ -645,14 +645,14 @@
           <span class="poster-idx">02 · DESKTOP 1440 PX (PAGE COMPLÈTE)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v5_desktop')">Partager</button>
-            <a class="btn-dl" href="mockup-page-aide-desktop.png?v=19" download="mockup-page-aide-desktop.png">
+            <a class="btn-dl" href="mockup-page-aide-desktop.png?v=20" download="mockup-page-aide-desktop.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               PNG HD
             </a>
           </div>
         </div>
         <div class="poster-frame" onclick="openLightbox('img-v5_desktop')">
-          <img id="img-v5_desktop" src="mockup-page-aide-desktop.png?v=19" alt="Mockup Page d'aide Desktop" />
+          <img id="img-v5_desktop" src="mockup-page-aide-desktop.png?v=20" alt="Mockup Page d'aide Desktop" />
         </div>
       </section>
 
@@ -661,14 +661,14 @@
           <span class="poster-idx">03 · MOBILE 390 PX (PAGE COMPLÈTE)</span>
           <div class="actions">
             <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v5_mobile')">Partager</button>
-            <a class="btn-dl" href="mockup-page-aide-mobile.png?v=19" download="mockup-page-aide-mobile.png">
+            <a class="btn-dl" href="mockup-page-aide-mobile.png?v=20" download="mockup-page-aide-mobile.png">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               PNG HD
             </a>
           </div>
         </div>
         <div class="poster-frame is-mobile" onclick="openLightbox('img-v5_mobile')">
-          <img id="img-v5_mobile" src="mockup-page-aide-mobile.png?v=19" alt="Mockup Page d'aide Mobile" />
+          <img id="img-v5_mobile" src="mockup-page-aide-mobile.png?v=20" alt="Mockup Page d'aide Mobile" />
         </div>
       </section>
     </main>
@@ -819,7 +819,7 @@
       if (V5_FILES[key]) {
         const pngFile = V5_FILES[key];
         try {
-          const res = await fetch(`${pngFile}?v=19`);
+          const res = await fetch(`${pngFile}?v=20`);
           const blob = await res.blob();
           const file = new File([blob], pngFile, { type: "image/png" });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
