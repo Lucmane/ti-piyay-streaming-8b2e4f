@@ -157,10 +157,13 @@
     }
     .btn-zip:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    .fmt-tabs.is-hidden { display: none; }
     .poster-frame {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 8px; overflow: hidden; cursor: zoom-in; max-width: 680px;
     }
+    #view-v5 .poster-frame { max-width: 920px; }
+    #view-v5 .poster-frame.is-mobile { max-width: 390px; }
     .poster-frame img { display: block; width: 100%; height: auto; }
 
     .lightbox {
@@ -191,8 +194,9 @@
           <button type="button" class="fmt-btn ver-btn" data-ver="v2" onclick="selectVersion('v2')">Version 2</button>
           <button type="button" class="fmt-btn ver-btn" data-ver="v3" onclick="selectVersion('v3')">Version 3</button>
           <button type="button" class="fmt-btn ver-btn is-active" data-ver="v4" onclick="selectVersion('v4')">Version 4</button>
+          <button type="button" class="fmt-btn ver-btn" data-ver="v5" onclick="selectVersion('v5')">Version 5</button>
         </div>
-        <div class="fmt-tabs" role="tablist" aria-label="Formats">
+        <div class="fmt-tabs" id="fmt-bar-social" role="tablist" aria-label="Formats">
           <button type="button" class="fmt-btn fmt-choice is-active" data-fmt="4x5" onclick="selectFormat('4x5')">Format 4:5</button>
           <button type="button" class="fmt-btn fmt-choice" data-fmt="9x16" onclick="selectFormat('9x16')">Statut 9:16</button>
         </div>
@@ -617,6 +621,57 @@
         </div>
       </section>
     </main>
+
+    <!-- VERSION 5 : MOCKUP PAGE D'AIDE WEB -->
+    <main class="posters is-hidden" id="view-v5">
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">01 · PLANCHE MOCKUP 4K (DESKTOP + MOBILE)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v5_showcase')">Partager</button>
+            <a class="btn-dl" href="mockup-page-aide-showcase.png?v=17" download="mockup-page-aide-showcase.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              PNG HD
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v5_showcase')">
+          <img id="img-v5_showcase" src="mockup-page-aide-showcase.png?v=17" alt="Planche Mockup 4K Page d'aide" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">02 · DESKTOP 1440 PX (PAGE COMPLÈTE)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v5_desktop')">Partager</button>
+            <a class="btn-dl" href="mockup-page-aide-desktop.png?v=17" download="mockup-page-aide-desktop.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              PNG HD
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame" onclick="openLightbox('img-v5_desktop')">
+          <img id="img-v5_desktop" src="mockup-page-aide-desktop.png?v=17" alt="Mockup Page d'aide Desktop" />
+        </div>
+      </section>
+
+      <section class="poster-item">
+        <div class="poster-meta">
+          <span class="poster-idx">03 · MOBILE 390 PX (PAGE COMPLÈTE)</span>
+          <div class="actions">
+            <button type="button" class="btn-share is-hidden" onclick="shareCurrent('v5_mobile')">Partager</button>
+            <a class="btn-dl" href="mockup-page-aide-mobile.png?v=17" download="mockup-page-aide-mobile.png">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              PNG HD
+            </a>
+          </div>
+        </div>
+        <div class="poster-frame is-mobile" onclick="openLightbox('img-v5_mobile')">
+          <img id="img-v5_mobile" src="mockup-page-aide-mobile.png?v=17" alt="Mockup Page d'aide Mobile" />
+        </div>
+      </section>
+    </main>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -656,7 +711,13 @@
       v1: "Streaming · Netflix · Prime Video · Crunchyroll",
       v2: "Prime Video",
       v3: "Crunchyroll",
-      v4: "Netflix"
+      v4: "Netflix",
+      v5: "Mockup · Page d'aide Web"
+    };
+    const V5_FILES = {
+      v5_showcase: "mockup-page-aide-showcase.png",
+      v5_desktop: "mockup-page-aide-desktop.png",
+      v5_mobile: "mockup-page-aide-mobile.png"
     };
     let currentFmt = "4x5";
     let currentVer = "v4";
@@ -666,6 +727,8 @@
     function updateViews() {
       document.getElementById("view-v1").classList.toggle("is-hidden", currentVer !== "v1");
       document.getElementById("view-v2").classList.toggle("is-hidden", currentVer !== "v2");
+      document.getElementById("view-v5").classList.toggle("is-hidden", currentVer !== "v5");
+      document.getElementById("fmt-bar-social").classList.toggle("is-hidden", currentVer === "v5");
       document.getElementById("v4-subbar").classList.toggle("is-hidden", currentVer !== "v4");
       document.getElementById("view-v4-sub1").classList.toggle("is-hidden", !(currentVer === "v4" && currentSubV4 === "sub1"));
       document.getElementById("view-v4-sub2").classList.toggle("is-hidden", !(currentVer === "v4" && currentSubV4 === "sub2"));
@@ -753,6 +816,20 @@
     }
 
     async function shareCurrent(key) {
+      if (V5_FILES[key]) {
+        const pngFile = V5_FILES[key];
+        try {
+          const res = await fetch(`${pngFile}?v=17`);
+          const blob = await res.blob();
+          const file = new File([blob], pngFile, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: "Mockup — Page d'aide Web" });
+          } else {
+            await navigator.share({ title: "Mockup — Page d'aide Web", url: window.location.href });
+          }
+        } catch (e) {}
+        return;
+      }
       const map = FILES[key];
       const jpgFile = map[currentFmt].replace(/\.png$/, ".jpg");
       const ver = Math.max(map.v || 1, 16);
@@ -766,6 +843,11 @@
           await navigator.share({ title: "Ti Piyay — Streaming", url: window.location.href });
         }
       } catch (e) {}
+    }
+
+    const reqVer = (new URLSearchParams(window.location.search).get("ver") || new URLSearchParams(window.location.search).get("v") || "").toLowerCase();
+    if (reqVer === "v5" || reqVer === "5" || reqVer === "aide") {
+      selectVersion("v5");
     }
 
     function openLightbox(id) {
